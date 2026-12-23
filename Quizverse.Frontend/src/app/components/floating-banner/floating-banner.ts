@@ -49,10 +49,7 @@ export class FloatingBanner implements OnInit {
   public locale = signal<BannerLocale>(detectInitialBannerLocale());
 
   public readonly copy = computed(() => BANNER_TRANSLATIONS[this.locale()]);
-  public readonly targetUrl = computed(
-    () =>
-      `https://play.google.com/store/apps/details?id=app.calorita&hl=${this.copy().playStoreHl}`
-  );
+  public readonly targetUrl = 'https://calorita.app/';
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) {
